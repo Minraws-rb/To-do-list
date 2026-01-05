@@ -1,0 +1,56 @@
+const chalk = require('chalk');
+var r1 = require('readline-sync');
+let list = [];
+function addTask() {
+    let index =list.length++;
+    let name = r1.question("Enter your task");
+    let priority = r1.question("Rank its priority out of 5");
+    let status = "Incomplete";
+    list.push({index, name, priority, status,});
+};
+function viewTask(tag){
+    if(tag ==1){
+        console.log(`ALL TASK!!`)
+        list.forEach(task =>{
+            let colorstatus = task.status =='Incomplete'?chalk.red(task.status): chalk.green(task.status);
+            console.log(`${task.index}. ${task.name}-${colorstatus}-${chalk.blue.bold(task.priority)}`);
+        })
+    }
+    
+};
+function removeTask(){
+    let yourtask = r1.question("Enter the task you want to remove");
+    const rlist = list.find(task=>{
+        if(yourtask.toLowerCase()== task.name.toLowerCase()){
+            task.status = 'cancelled';
+            return true;
+        }
+    })
+    console.log(`Cancelled task: ${rlist}`);
+};
+while(true){
+    let choice  = r1.question("Enter your Choice:");
+    switch(choice) {
+        case '0':
+            console.log(chalk.blue("Exiting Program!!! bye bye"));
+            process.exit();
+        case "1":
+            addTask();
+            break;
+        
+        case "2":
+            viewTask();
+            break;
+        
+        case "3":
+            removeTask();
+            break;
+
+        default:
+            console.log("Invalid Choice!!");
+        
+            
+
+    }
+
+}
